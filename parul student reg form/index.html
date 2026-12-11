@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parul University | Student Registration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 30px 15px;
+    color: #222;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #a51c30;
+    padding-bottom: 18px;
+}
+
+.header h1 {
+    color: #a51c30;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #666;
+}
+
+h2 {
+    color: #a51c30;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+legend {
+    font-weight: bold;
+    color: #a51c30;
+    padding: 0 10px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #a51c30;
+    box-shadow: 0 0 4px rgba(165,28,48,0.2);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.radio-group input, .checkbox-group input {
+    width: auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: #a51c30;
+    color: white;
+    flex: 1;
+}
+
+.reset-btn {
+    background: #e5e5e5;
+    color: #222;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#message {
+    display: none;
+    background: #e6f7e9;
+    color: #17652a;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Parul University</h1>
+        <h2>Student Registration Form</h2>
+        <p>Department of Computer Science & Engineering</p>
+    </div>
+
+    <form id="registrationForm">
+
+        <!-- PERSONAL INFORMATION -->
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name"
+                placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="enrollment">Enrollment Number *</label>
+                <input type="text" id="enrollment"
+                placeholder="Enter enrollment number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email"
+                placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile"
+                placeholder="Enter 10-digit mobile number"
+                pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender *</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="gender"
+                        value="Male" required> Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                        value="Female"> Female
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                        value="Other"> Other
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address *</label>
+                <textarea id="address" rows="4"
+                placeholder="Enter your full address"
+                required></textarea>
+            </div>
+        </fieldset>
+
+        <!-- ACADEMIC INFORMATION -->
+
+        <fieldset>
+            <legend>Academic Information</legend>
+
+            <div class="form-group">
+                <label for="branch">Branch *</label>
+                <select id="branch" required>
+                    <option value="">Select Branch</option>
+                    <option>Computer Science Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Computer Engineering</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Electrical Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="semester">Semester *</label>
+                <select id="semester" required>
+                    <option value="">Select Semester</option>
+                    <option>1st Semester</option>
+                    <option>2nd Semester</option>
+                    <option>3rd Semester</option>
+                    <option>4th Semester</option>
+                    <option>5th Semester</option>
+                    <option>6th Semester</option>
+                    <option>7th Semester</option>
+                    <option>8th Semester</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="division">Division *</label>
+                <input type="text" id="division"
+                placeholder="Example: 6CSE6" required>
+            </div>
+
+            <div class="form-group">
+                <label>Technical Skills</label>
+
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                    <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                    <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                    <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                    <label><input type="checkbox" name="skills" value="Java"> Java</label>
+                    <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="github">GitHub Profile</label>
+                <input type="url" id="github"
+                placeholder="https://github.com/username">
+            </div>
+
+            <div class="form-group">
+                <label for="resume">Upload Resume (PDF)</label>
+                <input type="file" id="resume"
+                accept=".pdf,application/pdf">
+            </div>
+        </fieldset>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+            <button type="submit" class="submit-btn">
+                Submit Registration
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Reset Form
+            </button>
+        </div>
+
+        <div id="message">
+            Registration form submitted successfully!
+        </div>
+
+    </form>
+
+    <div class="footer">
+        © 2026 Parul University | Student Registration
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const dob = document.getElementById("dob").value;
+
+    if (dob && new Date(dob) > new Date()) {
+        alert("Date of Birth cannot be in the future.");
+        return;
+    }
+
+    message.style.display = "block";
+    message.scrollIntoView({ behavior: "smooth" });
+
+    console.log("Student Registration Details:");
+    console.log("Name:", document.getElementById("name").value);
+    console.log("Enrollment:", document.getElementById("enrollment").value);
+    console.log("Email:", document.getElementById("email").value);
+    console.log("Mobile:", document.getElementById("mobile").value);
+    console.log("Branch:", document.getElementById("branch").value);
+    console.log("Semester:", document.getElementById("semester").value);
+
+    const skills = document.querySelectorAll(
+        'input[name="skills"]:checked'
+    );
+
+    console.log("Skills:",
+        Array.from(skills).map(skill => skill.value)
+    );
+});
+
+form.addEventListener("reset", function() {
+    message.style.display = "none";
+});
+</script>
+
+</body>
+</html>
